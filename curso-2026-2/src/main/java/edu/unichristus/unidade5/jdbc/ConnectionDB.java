@@ -17,7 +17,7 @@ public class ConnectionDB {
     private Connection conn;
     private static ConnectionDB connectionDB;
 
-    private ConnectionDB() throws SQLException {
+    public ConnectionDB() throws SQLException {
         try {
             Class.forName("org.postgresql.Driver");
             this.conn = DriverManager.getConnection(url, login, password);
@@ -31,21 +31,15 @@ public class ConnectionDB {
         return conn;
     }
 
-    private static ConnectionDB getInstanceDB() throws SQLException {
-        if (connectionDB == null){
-            connectionDB = new ConnectionDB();
-        }
-        return connectionDB;
-    }
 
 
-    public static void main(String[] args) {
-        ConnectionDB connection;
-        try {
-            connection = ConnectionDB.getInstanceDB();
-            System.out.println("Conexão com o Banco de Dados Funcionando.");
-        } catch (SQLException e) {
-            System.err.println(e.getMessage());
-        }
-    }
+//    public static void main(String[] args) {
+//        ConnectionDB connection;
+//        try {
+//            connection = ConnectionDB.getInstanceDB();
+//            System.out.println("Conexão com o Banco de Dados Funcionando.");
+//        } catch (SQLException e) {
+//            System.err.println(e.getMessage());
+//        }
+//    }
 }
